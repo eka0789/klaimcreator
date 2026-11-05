@@ -1,0 +1,31 @@
+{
+  "name": "klaimcreator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KlaimCreator: dashboard monitoring dan klaim username untuk tim TikTok Affiliate Marketing Specialist",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "uuid": "^11.1.1",
+    "exceljs": {
+      "uuid": "^11.1.1"
+    },
+    "node-cron": {
+      "uuid": "^11.1.1"
+    }
+  },
+  "scripts": {
+    "dev:client": "npm run dev --workspace client",
+    "dev:server": "npm run dev --workspace server",
+    "dev:worker": "npm run dev:worker --workspace server",
+    "build": "npm run build --workspace client && npm run build --workspace server",
+    "test": "npm run test --workspace server && npm run test --workspace client",
+    "start": "node server/dist/index.js",
+    "start:worker": "node server/dist/worker.js"
+  }
+}

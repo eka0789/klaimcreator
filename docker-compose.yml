@@ -1,0 +1,56 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    container_name: klaimcreator-app
+    restart: unless-stopped
+    ports:
+      - "${PORT:-4173}:4173"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /data
+      BACKUP_DIR: /backups
+    volumes:
+      - kc_data:/data
+    depends_on:
+      worker:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4173/api/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+  worker:
+    build:
+      context: .
+      target: worker
+    container_name: klaimcreator-worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /data
+      BACKUP_DIR: /backups
+    volumes:
+      # Volume data dibagi dengan app: app hanya membaca/menulis ringan,
+      # worker adalah satu-satunya pemilik scheduler dan tulisan berat.
+      - kc_data:/data
+      # Backup ditulis ke volume terpisah agar kegagalan disk di /data
+      # tidak menghapus database dan backup sekaligus.
+      - kc_backups:/backups
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+volumes:
+  kc_data:
+  kc_backups:

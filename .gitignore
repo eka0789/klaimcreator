@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output
+client/dist/
+server/dist/
+*.tsbuildinfo
+
+# Database (SQLite) - never commit
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# Backups
+backups/
+*.bak
+
+# Environment - never commit real secrets
+.env
+.env.local
+.env.production
+
+# Temporary export artifacts
+exports/
+tmp/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
