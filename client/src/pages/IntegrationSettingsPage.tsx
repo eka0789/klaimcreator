@@ -10,10 +10,15 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { useIntegration, useSaveIntegration, useTestConnection } from "@/lib/queries";
 import { errorMessage } from "@/lib/api";
+import { useSeo } from "@/lib/seo";
 import { fmtDateTime } from "@/lib/format";
 
 /** Integration Settings (Admin): adapter sumber, uji koneksi, status koneksi. */
 export function IntegrationSettingsPage() {
+  useSeo(
+    "Integration Settings — Adapter Sumber Data | KlaimCreator",
+    "Atur sumber data creator: pilih adapter Mock berlabel jelas atau integrasi resmi via environment variables, uji koneksi, dan pantau statusnya."
+  );
   const query = useIntegration();
   const save = useSaveIntegration();
   const testConn = useTestConnection();
@@ -42,7 +47,7 @@ export function IntegrationSettingsPage() {
   if (query.isError) {
     return (
       <div className="fade-in">
-        <PageHeader title="Integration Settings" />
+        <PageHeader title="Integration Settings — Adapter Sumber Data Creator" />
         <SectionCard title="Gagal memuat" description="Periksa koneksi lalu coba lagi.">{null}</SectionCard>
       </div>
     );
@@ -51,7 +56,7 @@ export function IntegrationSettingsPage() {
   return (
     <div className="fade-in">
       <PageHeader
-        title="Integration Settings"
+        title="Integration Settings — Adapter Sumber Data Creator"
         description="Sumber data creator dan integrasi klaim resmi. Adapter Mock selalu diberi label jelas. Kredensial resmi hanya lewat environment variables; database hanya menyimpan nama variabelnya."
       />
 

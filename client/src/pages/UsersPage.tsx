@@ -35,11 +35,16 @@ import {
 } from "@/components/ui/table";
 import { useCreateUser, useMe, useResetPassword, useUpdateUser, useUsers } from "@/lib/queries";
 import { errorMessage } from "@/lib/api";
+import { useSeo } from "@/lib/seo";
 import { fmtDate } from "@/lib/format";
 import type { UserItem } from "@/lib/types";
 
 /** User Management (Admin): buat/edit/nonaktifkan akun, atur peran, reset password. */
 export function UsersPage() {
+  useSeo(
+    "User Management — Kelola Akun & Peran | KlaimCreator",
+    "Buat, edit, atau nonaktifkan akun tim, atur peran akses, dan reset password dari satu halaman admin. Kelola pengguna KlaimCreator dengan rapi."
+  );
   const me = useMe();
   const query = useUsers();
   const create = useCreateUser();
@@ -136,7 +141,7 @@ export function UsersPage() {
   return (
     <div className="fade-in">
       <PageHeader
-        title="Manajemen Akun"
+        title="User Management — Kelola Akun & Peran Tim"
         description="Kelola akun tim: Admin mengelola pengaturan, audit, Emergency Stop, dan verifikasi klaim. Operator untuk monitoring, pencatatan klaim assisted, dan export."
         actions={
           <Button onClick={() => setCreateOpen(true)}>

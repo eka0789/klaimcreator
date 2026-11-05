@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/select";
 import { useAutomation, useSaveAutomation } from "@/lib/queries";
 import { errorMessage } from "@/lib/api";
+import { useSeo } from "@/lib/seo";
 import type { AutomationSettings } from "@/lib/types";
 
 const DAY_LABELS = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
@@ -23,6 +24,10 @@ const HOURS = Array.from({ length: 24 }, (_, i) => ({ value: String(i), label: `
 
 /** Automation Settings (Admin): interval, retry, mode klaim, jadwal, notifikasi, export. */
 export function AutomationSettingsPage() {
+  useSeo(
+    "Automation Settings — Interval & Mode Klaim | KlaimCreator",
+    "Atur interval refresh, maximum retry, mode klaim, jadwal operasional, notifikasi, dan konfigurasi export agar otomatisasi KlaimCreator tetap terkendali."
+  );
   const query = useAutomation();
   const save = useSaveAutomation();
   const [form, setForm] = useState<AutomationSettings | null>(null);
@@ -57,7 +62,7 @@ export function AutomationSettingsPage() {
   if (query.isError) {
     return (
       <div className="fade-in">
-        <PageHeader title="Automation Settings" />
+        <PageHeader title="Automation Settings — Interval & Mode Klaim" />
         <SectionCard title="Gagal memuat" description={errorMessage(query.error)}>{null}</SectionCard>
       </div>
     );
@@ -66,7 +71,7 @@ export function AutomationSettingsPage() {
   if (query.isLoading || !form || !query.data) {
     return (
       <div className="fade-in">
-        <PageHeader title="Automation Settings" description="Memuat pengaturan..." />
+        <PageHeader title="Automation Settings — Interval & Mode Klaim" description="Memuat pengaturan..." />
         <Skeleton className="h-96 w-full" />
       </div>
     );
@@ -77,7 +82,7 @@ export function AutomationSettingsPage() {
   return (
     <div className="fade-in">
       <PageHeader
-        title="Automation Settings"
+        title="Automation Settings — Interval & Mode Klaim"
         description="Atur interval sinkronisasi, kebijakan retry, mode klaim, jadwal operasional, kanal notifikasi, dan konfigurasi export."
         actions={
           <Button onClick={onSave} disabled={save.isPending}>

@@ -34,6 +34,7 @@ import { Button } from "@/components/ui/button";
 import { useCreatorHistory, useCreators } from "@/lib/queries";
 import { errorMessage } from "@/lib/api";
 import { fmtDateTime, fmtNumber } from "@/lib/format";
+import { useSeo } from "@/lib/seo";
 
 const STATUS_OPTIONS = [
   { value: "all", label: "Semua Status" },
@@ -46,6 +47,10 @@ const STATUS_OPTIONS = [
 
 /** Creator Monitoring: seluruh creator, pencarian, filter status, pagination, drawer riwayat. */
 export function CreatorsPage() {
+  useSeo(
+    "Creator Monitoring — Daftar Creator TikTok | KlaimCreator",
+    "Lihat seluruh creator TikTok beserta status terkininya. Cari, filter status, dan telusuri riwayat perubahan status tiap creator di KlaimCreator."
+  );
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("all");
   const [page, setPage] = useState(1);
@@ -60,7 +65,7 @@ export function CreatorsPage() {
   return (
     <div className="fade-in">
       <PageHeader
-        title="Creator Monitoring"
+        title="Creator Monitoring TikTok"
         description="Seluruh creator dari sumber data beserta status terkininya. Setiap perubahan status tercatat di riwayat."
       />
 

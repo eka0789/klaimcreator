@@ -35,6 +35,7 @@ import {
 } from "@/components/ui/dialog";
 import { useClaims, useMe, useMonitoringAction, useMonitoringStatus, useRetryClaim, useVerifyClaim } from "@/lib/queries";
 import { errorMessage } from "@/lib/api";
+import { useSeo } from "@/lib/seo";
 import { fmtDateTime, timeAgo } from "@/lib/format";
 import type { Claim } from "@/lib/types";
 
@@ -50,6 +51,10 @@ const STATUS_OPTIONS = [
 
 /** Claim Management: antrian, retry, verifikasi, mode Otomatis/Assisted, Emergency Stop. */
 export function ClaimsPage() {
+  useSeo(
+    "Claim Management — Kelola Antrian Klaim | KlaimCreator",
+    "Kelola antrian dan eksekusi klaim username TikTok dengan mode Otomatis atau Assisted. Atur retry, verifikasi, dan Emergency Stop dalam satu halaman."
+  );
   const [status, setStatus] = useState("all");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -116,7 +121,7 @@ export function ClaimsPage() {
   return (
     <div className="fade-in">
       <PageHeader
-        title="Claim Management"
+        title="Claim Management — Antrian & Eksekusi Klaim Username"
         description="Antrian dan eksekusi klaim. Klaim gagal sementara diulang otomatis dengan backoff; hasil tidak pasti menunggu verifikasi Admin."
         actions={
           <>

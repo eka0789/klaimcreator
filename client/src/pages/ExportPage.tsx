@@ -27,6 +27,7 @@ import {
 import { downloadUrl, errorMessage } from "@/lib/api";
 import { useExportPreview } from "@/lib/queries";
 import { fmtDate } from "@/lib/format";
+import { useSeo } from "@/lib/seo";
 
 const STATUS_OPTIONS = [
   { value: "Success", label: "Berhasil (default)" },
@@ -39,6 +40,10 @@ const STATUS_OPTIONS = [
 
 /** Username Export: filter, preview, unduh CSV/Excel tersanitasi, copy & bulk copy. */
 export function ExportPage() {
+  useSeo(
+    "Username Export — Unduh CSV & Excel Klaim | KlaimCreator",
+    "Filter klaim per tanggal dan status, lalu unduh CSV/Excel tersanitasi atau copy username massal. Siap diimpor ke database perusahaan dengan cepat."
+  );
   const [status, setStatus] = useState("Success");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -87,7 +92,7 @@ export function ExportPage() {
   return (
     <div className="fade-in">
       <PageHeader
-        title="Username Export"
+        title="Export Username Klaim ke CSV & Excel"
         description="Unduh username hasil klaim untuk dimasukkan ke database perusahaan. Kolom: No, Creator ID, Username, Claim Status, Claim Date. Tanpa duplikat username dan tersanitasi dari formula injection."
       />
 

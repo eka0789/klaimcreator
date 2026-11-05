@@ -6,8 +6,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLogin } from "@/lib/queries";
 import { errorMessage } from "@/lib/api";
+import { useSeo } from "@/lib/seo";
 
 export function LoginPage() {
+  useSeo(
+    "Login KlaimCreator — Masuk ke Dashboard TikTok Affiliate",
+    "Masuk ke dashboard KlaimCreator untuk memantau creator TikTok, mengelola antrian klaim, dan mengekspor username yang berhasil diklaim dengan aman."
+  );
   const login = useLogin();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -55,9 +60,9 @@ export function LoginPage() {
           </div>
         </div>
         <div className="max-w-md">
-          <h1 className="text-3xl font-semibold leading-tight tracking-tight text-foreground">
+          <p className="text-3xl font-semibold leading-tight tracking-tight text-foreground">
             Pantau creator, klaim tepat waktu, ekspor tanpa drama.
-          </h1>
+          </p>
           <p className="mt-3 text-sm leading-relaxed text-muted">
             Dashboard internal untuk tim TikTok Affiliate Marketing Specialist: sinkronisasi data creator tiap menit,
             deteksi username tersedia, antrian klaim terkontrol, dan export CSV/Excel siap database perusahaan.
@@ -89,7 +94,7 @@ export function LoginPage() {
             </span>
             <p className="text-lg font-semibold text-foreground">KlaimCreator</p>
           </div>
-          <h2 className="text-xl font-semibold tracking-tight text-foreground">Masuk ke dashboard</h2>
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">Masuk ke KlaimCreator</h1>
           <p className="mt-1 text-sm text-muted">Gunakan akun yang diberikan Admin tim Anda.</p>
 
           <form onSubmit={onSubmit} className="mt-6 space-y-4" noValidate>

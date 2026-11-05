@@ -16,10 +16,15 @@ import {
 } from "@/components/ui/table";
 import { useClaims } from "@/lib/queries";
 import { errorMessage } from "@/lib/api";
+import { useSeo } from "@/lib/seo";
 import { fmtDateTime } from "@/lib/format";
 
 /** Claim History: seluruh klaim, status, tanggal, dan detail creator. */
 export function ClaimHistoryPage() {
+  useSeo(
+    "Claim History — Riwayat Klaim Username | KlaimCreator",
+    "Telusuri seluruh riwayat klaim username beserta status, tanggal, detail creator, dan riwayat attempt per klaim untuk audit tim affiliate Anda."
+  );
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const query = useClaims({ page, pageSize });
@@ -29,7 +34,7 @@ export function ClaimHistoryPage() {
   return (
     <div className="fade-in">
       <PageHeader
-        title="Claim History"
+        title="Claim History — Riwayat Klaim Username"
         description="Seluruh klaim sepanjang waktu beserta status akhir, tanggal, dan detail creator. Data ini permanen untuk kebutuhan export."
       />
       <SectionCard title="Seluruh Klaim" description={query.data ? `${query.data.total} klaim tercatat` : "Memuat data..."}>

@@ -36,9 +36,14 @@ import {
 import { useAssistedResult, useAvailableCreators, useMonitoringStatus, useQueueClaim } from "@/lib/queries";
 import { errorMessage } from "@/lib/api";
 import { fmtDateTime, fmtNumber } from "@/lib/format";
+import { useSeo } from "@/lib/seo";
 
 /** Available Creators: antrian creator siap klaim, terbaru dulu, aksi cepat. */
 export function AvailableCreatorsPage() {
+  useSeo(
+    "Available Creators — Username Siap Diklaim | KlaimCreator",
+    "Antrian creator berstatus Available yang siap diklaim, diurutkan terbaru lebih dulu. Masukkan ke queue atau catat klaim assisted dengan satu klik."
+  );
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [queueTarget, setQueueTarget] = useState<{ id: string; username: string } | null>(null);
@@ -92,7 +97,7 @@ export function AvailableCreatorsPage() {
   return (
     <div className="fade-in">
       <PageHeader
-        title="Available Creators"
+        title="Available Creators — Antrian Username Siap Diklaim"
         description="Creator berstatus tersedia yang belum memiliki klaim aktif, diurutkan dari yang terbaru."
         actions={
           <div className="flex items-center gap-2 text-xs text-muted">

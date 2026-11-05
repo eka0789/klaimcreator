@@ -46,8 +46,13 @@ import { useDashboard, useMonitoringAction } from "@/lib/queries";
 import { errorMessage } from "@/lib/api";
 import { dayLabel, fmtNumber, fmtDateTime, shortDay, timeAgo } from "@/lib/format";
 import { useMe } from "@/lib/queries";
+import { useSeo } from "@/lib/seo";
 
 export function DashboardPage() {
+  useSeo(
+    "Dashboard KlaimCreator — Pantau Creator & Klaim TikTok",
+    "Pantau statistik creator, grafik klaim & sinkronisasi, serta status monitoring real-time. Kelola klaim username TikTok dari satu dashboard KlaimCreator."
+  );
   const me = useMe();
   const { data, isLoading, isError, error, refetch, isRefetching } = useDashboard(
     me.data?.user?.role === "admin" ? 60 : 60
@@ -87,7 +92,7 @@ export function DashboardPage() {
   return (
     <div className="fade-in">
       <PageHeader
-        title="Dashboard"
+        title="Dashboard Monitoring Klaim & Creator TikTok"
         description="Ringkasan pemantauan creator, aktivitas klaim, dan kesehatan sistem."
         actions={
           <>

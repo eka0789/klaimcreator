@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/table";
 import { useAudit, useEvents, useMe, useSyncLogs } from "@/lib/queries";
 import { errorMessage } from "@/lib/api";
+import { useSeo } from "@/lib/seo";
 import { fmtDateTime } from "@/lib/format";
 import { EVENT_STATUS, EVENT_TYPE_LABELS } from "@/lib/status";
 
@@ -48,6 +49,10 @@ const EVENT_STATUSES = [
 
 /** System Logs: event, log sinkronisasi, dan Audit Trail (Admin). */
 export function LogsPage() {
+  useSeo(
+    "System Logs — Log Sinkronisasi & Audit Trail | KlaimCreator",
+    "Pantau log sinkronisasi, deteksi, klaim, retry, integrasi, dan worker dalam satu tempat. Tab Audit Trail khusus admin mencatat aktivitas pengguna."
+  );
   const me = useMe();
   const isAdmin = me.data?.user?.role === "admin";
   const [tab, setTab] = useState(isAdmin ? "events" : "events");
@@ -64,7 +69,7 @@ export function LogsPage() {
   return (
     <div className="fade-in">
       <PageHeader
-        title="System Logs"
+        title="System Logs & Audit Trail"
         description="Jejak operasional sistem: sinkronisasi, deteksi, klaim, retry, integrasi, dan worker. Log operasional dibersihkan otomatis setelah 90 hari; data klaim tetap permanen."
       />
       <Tabs value={tab} onValueChange={setTab}>
