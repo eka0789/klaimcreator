@@ -35,3 +35,7 @@ npm-debug.log*
 Thumbs.db
 .idea/
 .vscode/
+
+# ZCode Sites deploy artifacts
+.zcode-site/
+.zcode-site.json
